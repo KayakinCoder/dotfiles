@@ -4,8 +4,15 @@
 
 input=$(cat)
 
-# --- model ---
+# --- model + reasoning effort ---
 model=$(echo "$input" | jq -r '.model.display_name // empty')
+# effort.level: low|medium|high|xhigh|max. Absent when the model has no effort parameter.
+effort=$(echo "$input" | jq -r '.effort.level // empty')
+# Only call out thinking when it is explicitly off (5.x models always think).
+thinking_off=$(echo "$input" | jq -r 'if .thinking.enabled == false then "1" else empty end')
+model_str="$model"
+[ -n "$effort" ] && model_str="$model_str ($effort)"
+[ -n "$thinking_off" ] && model_str="$model_str no-think"
 
 # --- cwd ---
 cwd=$(echo "$input" | jq -r '.workspace.current_dir // .cwd // empty')
@@ -78,6 +85,24 @@ if [ -n "$week_pct" ]; then
   [ -n "$week_reset" ] && week_str="$week_str Re:$(time_until "$week_reset" 86400)d"
 fi
 
+# --- prompt cache ---
+# prompt_cache appears after the first API response. expires_at (epoch secs) is when
+# the cached prefix goes cold; Claude Code re-runs this script at that moment.
+# (Not `// empty`: jq's // treats false as missing, which would hide "cold".)
+cache_warm=$(echo "$input" | jq -r '.prompt_cache.warm | if . == null then empty else tostring end')
+cache_exp=$(echo "$input" | jq -r '.prompt_cache.expires_at // empty')
+cache_exp="${cache_exp%.*}"
+cache_str=""
+if [ -n "$cache_warm" ]; then
+  if [ "$cache_warm" = true ] && [ -n "$cache_exp" ] && [ "$cache_exp" -gt "$now" ]; then
+    cache_str="cache:warm $(( (cache_exp - now + 59) / 60 ))m"
+  elif [ "$cache_warm" = true ] && [ -z "$cache_exp" ]; then
+    cache_str="cache:warm"
+  else
+    cache_str="cache:cold"
+  fi
+fi
+
 # --- assemble parts ---
 # Location group: cwd, repo, branch
 location_parts=()
@@ -87,8 +112,9 @@ location_parts=()
 
 # Session group: model, context, usage
 session_parts=()
-[ -n "$model" ] && session_parts+=("$model")
+[ -n "$model_str" ] && session_parts+=("$model_str")
 [ -n "$ctx_str" ] && session_parts+=("$ctx_str")
+[ -n "$cache_str" ] && session_parts+=("$cache_str")
 [ -n "$five_str" ] && session_parts+=("$five_str")
 [ -n "$week_str" ] && session_parts+=("$week_str")
 [ -n "$org" ] && session_parts+=("$org")
