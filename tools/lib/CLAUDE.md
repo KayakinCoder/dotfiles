@@ -40,6 +40,11 @@ When working on Azure, whether planning, implementing, or troubleshooting:
 
 If any of these are unavailable, warn the user. Ensure they understand these important tools are not available; multiple warnings may be appropriate.
 
+## Writing Style
+
+- Use bold sparingly. Most paragraphs and list items should have no bold at all. Bold only the single most important term or warning in a section, the way a careful human editor would. Never bold whole sentences, and don't use bold for emphasis on routine facts, numbers, or names. If everything is important, nothing stands out.
+- Prefer structure over emphasis: a clear heading, table, or list item usually makes a point better than bolding it.
+
 ## Markdown Style
 
 - Never hard-wrap prose in Markdown files. Write each paragraph and each list item as a single line and let the editor wrap it. Code blocks and tables are the only places line breaks carry meaning.
