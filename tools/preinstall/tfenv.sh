@@ -13,3 +13,8 @@ fi
 # run in a non-interactive shell that never reads ~/.bashrc, but /usr/local/bin is on PATH for every shell.
 # this is tfenv's documented install method and its shims resolve symlinks correctly.
 sudo ln -sf ~/.tfenv/bin/* /usr/local/bin/
+
+# download the default version now, so that the first terraform command doesn't have to
+if [[ -n "${terraform_version}" ]]; then
+  ~/.tfenv/bin/tfenv install "${terraform_version%-*}"
+fi

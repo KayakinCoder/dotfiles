@@ -9,6 +9,6 @@
   "aws-core@claude-plugins-official": true,
   "azure@claude-plugins-official": true,
   "buildkite@buildkite-skills": true,
-  "pulumi-authoring@pulumi-agent-skills": true
+  "pulumi@pulumi-agent-skills": true
 },
 ```

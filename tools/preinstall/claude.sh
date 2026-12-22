@@ -33,8 +33,8 @@ claude plugin disable buildkite@buildkite-skills --scope user
 
 # pulumi plugins (https://github.com/pulumi/agent-skills)
 claude plugin marketplace add pulumi/agent-skills
-claude plugin install pulumi-authoring --scope user
-claude plugin disable pulumi-authoring --scope user
+claude plugin install pulumi@pulumi-agent-skills --scope user
+claude plugin disable pulumi@pulumi-agent-skills --scope user
 
 # databricks
 claude plugin marketplace add databricks/databricks-agent-skills
