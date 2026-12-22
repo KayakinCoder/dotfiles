@@ -7,7 +7,7 @@
 #
 set -uo pipefail
 
-TFLINT_VERSION="v0.64.0"
+TFLINT_VERSION="v0.66.0"
 
 main() {
   set -e
