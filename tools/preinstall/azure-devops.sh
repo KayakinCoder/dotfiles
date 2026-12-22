@@ -18,7 +18,7 @@ case "$(dpkg --print-architecture)" in
   *) echo "unsupported architecture for GCM: $(dpkg --print-architecture); skipping"; exit 0 ;;
 esac
 
-GCM_VERSION=$(curl -fsSL https://api.github.com/repos/git-ecosystem/git-credential-manager/releases/latest | grep -oP '"tag_name": "v\K[^"]+')
+GCM_VERSION="3.0.2"
 
 curl -fsSL -o /tmp/gcm.deb \
   "https://github.com/git-ecosystem/git-credential-manager/releases/download/v${GCM_VERSION}/gcm-linux-${gcm_arch}-${GCM_VERSION}.deb"

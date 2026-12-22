@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
 #
-# Installs the latest AWS CLI v2, or updates an existing install.
+# Installs a pinned AWS CLI v2, replacing any other version.
 #
 # AWS names its Linux builds x86_64 and aarch64, which matches `uname -m`:
 #   aarch64: containers on an Apple chip Mac or Windows on Snapdragon
 #   x86_64:  Codespaces, and containers on Intel or AMD machines
 #
 set -uo pipefail
+
+AWS_CLI_VERSION="2.44.0"
 
 main() {
   set -e
@@ -15,7 +17,7 @@ main() {
   workdir="$(mktemp -d -t aws-cli-install.XXXXXXXXXX)"
   trap "rm -rf '${workdir}'" EXIT
 
-  curl -fsSL -o "${workdir}/awscliv2.zip" "https://awscli.amazonaws.com/awscli-exe-linux-$(uname -m).zip"
+  curl -fsSL -o "${workdir}/awscliv2.zip" "https://awscli.amazonaws.com/awscli-exe-linux-$(uname -m)-${AWS_CLI_VERSION}.zip"
   unzip -q "${workdir}/awscliv2.zip" -d "${workdir}"
   sudo "${workdir}/aws/install" --update
 
