@@ -7,7 +7,7 @@ These dotfiles install John's tools into every dev container and Codespace he cr
 `install.sh` saves its full output to `~/.dotfiles-install.log` in the container. To check whether everything installed, start there:
 
 - The last line should be `dotfiles: install finished`. If it's missing, the install was interrupted or is still running.
-- Each script's output follows a `dotfiles: running <script>` line. Search for `WARNING`, `warning`, `error`, `failed` and `✘`.
+- Each script's output follows a `dotfiles: running <script>` line. Search for `dotfiles: WARNING` and `command not found` first, then `error`, `failed` and `✘`.
 - A clean log isn't proof. Some scripts carry on after a failed command, so also confirm that each tool runs and reports its pinned version, and that `claude plugin list` shows every plugin in `claude.sh`.
 
 ## Pinned versions

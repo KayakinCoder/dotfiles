@@ -4,6 +4,9 @@
 # install claude code. not pinned on purpose: it keeps itself up to date
 curl -fsSL https://claude.ai/install.sh | bash
 
+# the installer puts claude here, which isn't on PATH in every shell that runs this script
+export PATH="$HOME/.local/bin:$PATH"
+
 # some plugins (databricks, specifically) default to ssh rather than https for clone and other actions. devcontainer
 # does not have ssh; this allows for https
 export CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1
