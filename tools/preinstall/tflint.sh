@@ -18,7 +18,8 @@ main() {
   workdir="$(mktemp -d -t tflint-install.XXXXXXXXXX)"
   trap 'rm -rf "${workdir}"' RETURN
 
-  local zip_name="tflint_linux_amd64.zip"
+  # tflint names its builds amd64 and arm64, which is also what dpkg calls them
+  local zip_name="tflint_linux_$(dpkg --print-architecture).zip"
   local base_url="https://github.com/terraform-linters/tflint/releases/download/${version}"
 
   echo "==> Downloading tflint ${version}"
