@@ -62,18 +62,6 @@ If the commands are missing or not working, read the install script to see how t
 
 - Never hard-wrap prose in Markdown files. Write each paragraph and each list item as a single line and let the editor wrap it. Code blocks and tables are the only places line breaks carry meaning.
 
-## Git Commit Convention
-- **Format**: `<type>(<scope>): <subject>`
-- **Types**: feat, fix, docs, style, refactor, test, chore, perf
-- **Subject Rules**:
-  - Max 50 characters
-  - Imperative mood ("add" not "added")
-  - No period at the end
-- **Commit Structure**:
-  - Simple changes: One-line commit only
-  - Complex changes: Add body (72-char lines) explaining what/why
-  - Reference issues in footer
-- **Best Practices**:
-  - Keep commits atomic (one logical change)
-  - Make them self-explanatory
-  - Split different concerns into separate commits
+## Git Commits
+
+Don't commit on behalf of the user. Don't offer to commit. Don't mention that changes are uncommitted; the user commits on their own.
