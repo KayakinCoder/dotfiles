@@ -40,6 +40,14 @@ When working on Azure, whether planning, implementing, or troubleshooting:
 
 If any of these are unavailable, warn the user. Ensure they understand these important tools are not available; multiple warnings may be appropriate.
 
+## Headless Browser
+
+Most of my dev containers have headless Chromium. After creating or changing a web page, look at it rendered instead of reporting it as untested. If the commands are missing, tell me; don't install a browser yourself.
+
+- `page-screenshot <file or URL> -o /tmp/shot.png` takes one screenshot and prints browser errors; then read the image. Options include `--width`, `--full-page`, `--dark` and `--click <selector>`.
+- `browser-cli` keeps a browser open for multi-step work: `open`, `snapshot` (lists element refs), `click <ref>`, `fill`, `screenshot`, `console`, `close`. Local files need a full `file://` URL. Run `browser-cli --help` for the rest, and `close` when finished.
+- The browser's sandbox is off, so only open my own pages and sites I'd trust.
+
 ## Writing Style
 
 - Use bold sparingly. Most paragraphs and list items should have no bold at all. Bold only the single most important term or warning in a section, the way a careful human editor would. Never bold whole sentences, and don't use bold for emphasis on routine facts, numbers, or names. If everything is important, nothing stands out.
