@@ -2,6 +2,14 @@
 
 These dotfiles install John's tools into every dev container and Codespace he creates. `install.sh` runs each script in `tools/preinstall/` in alphabetical order.
 
+## Checking an install
+
+`install.sh` saves its full output to `~/.dotfiles-install.log` in the container. To check whether everything installed, start there:
+
+- The last line should be `dotfiles: install finished`. If it's missing, the install was interrupted or is still running.
+- Each script's output follows a `dotfiles: running <script>` line. Search for `WARNING`, `warning`, `error`, `failed` and `✘`.
+- A clean log isn't proof. Some scripts carry on after a failed command, so also confirm that each tool runs and reports its pinned version, and that `claude plugin list` shows every plugin in `claude.sh`.
+
 ## Pinned versions
 
 Every tool is pinned to an exact version, with the exceptions below. Never install "latest" from a script here, and pin any new tool you add: put its version in a variable near the top of its script, and add it to the table.
@@ -13,6 +21,7 @@ The reason is supply chain attacks. A new release may be compromised, and waitin
 | uv | `UV_VERSION` in `00-uv.sh` | GitHub releases, `astral-sh/uv` |
 | AWS CLI | `AWS_CLI_VERSION` in `aws-cli.sh` | GitHub tags, `aws/aws-cli`. For the date, use the `Last-Modified` header of the download itself, for both architectures. |
 | Azure CLI | `AZURE_CLI_VERSION` in `azure-cli.sh` | PyPI, `azure-cli`. Check the version is also in Microsoft's apt repository. |
+| GitHub CLI | `GH_VERSION` in `gh.sh` | GitHub releases, `cli/cli` |
 | Git Credential Manager | `GCM_VERSION` in `azure-devops.sh` | GitHub releases, `git-ecosystem/git-credential-manager` |
 | Terraform MCP server | `TF_MCP_VERSION` in `claude.sh` | GitHub releases, `hashicorp/terraform-mcp-server` |
 | Playwright | `PLAYWRIGHT_VERSION` in `playwright.sh` | PyPI, `playwright` |
