@@ -3,7 +3,7 @@
 # Installs headless Chromium through Playwright, so that agents can see the pages they build. It downloads about 275 MB
 # and adds a minute or two to creating a container. Two commands use it:
 #
-#   # one-shot screenshot of a file or URL. prints any browser errors. see --help for all options
+#   # one-shot screenshot of a file or localhost URL. prints any browser errors. see --help for all options
 #   page-screenshot docs/index.html -o /tmp/index.png --full-page --dark --click "button.menu"
 #
 #   # interactive: the browser stays open between commands. see --help for all commands
@@ -17,8 +17,8 @@
 #
 #   "containerEnv": { "DOTFILES_SKIP_BROWSER": "1" }
 #
-# Chromium runs without its sandbox, because most containers don't allow it. Only open your own pages and sites you
-# trust.
+# Chromium runs without its sandbox, because most containers don't allow it. It's meant for local pages only: files on
+# disk or a dev server on localhost. tools/lib/CLAUDE.md tells Claude not to open anything on the web without approval.
 #
 # The install is skipped on distros that Playwright doesn't support, and a failure prints a warning without stopping the
 # rest of the dotfiles. To upgrade, change PLAYWRIGHT_VERSION below.

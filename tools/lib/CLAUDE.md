@@ -42,11 +42,16 @@ If any of these are unavailable, warn the user. Ensure they understand these imp
 
 ## Headless Browser
 
-Most of my dev containers have headless Chromium. After creating or changing a web page, look at it rendered instead of reporting it as untested. If the commands are missing, tell me; don't install a browser yourself.
+Most of my dev containers have headless Chromium, installed by my dotfiles (`~/dotfiles/tools/preinstall/playwright.sh`, from https://github.com/KayakinCoder/dotfiles). After creating or changing a web page, look at it rendered instead of reporting it as untested.
 
-- `page-screenshot <file or URL> -o /tmp/shot.png` takes one screenshot and prints browser errors; then read the image. Options include `--width`, `--full-page`, `--dark` and `--click <selector>`.
-- `browser-cli` keeps a browser open for multi-step work: `open`, `snapshot` (lists element refs), `click <ref>`, `fill`, `screenshot`, `console`, `close`. Local files need a full `file://` URL. Run `browser-cli --help` for the rest, and `close` when finished.
-- The browser's sandbox is off, so only open my own pages and sites I'd trust.
+Use it through two custom commands that the same script puts in `/usr/local/bin`. They aren't standard tools, so use `--help` rather than searching for documentation online:
+
+- `page-screenshot <file or localhost URL> -o /tmp/shot.png` takes one screenshot and prints browser errors; then read the image. Options include `--width`, `--full-page`, `--dark` and `--click <selector>`.
+- `browser-cli` is a wrapper around Playwright's own `playwright cli`, configured for these containers. It keeps a browser open for multi-step work: `open`, `snapshot` (lists element refs), `click <ref>`, `fill`, `screenshot`, `console`, `close`. Local files need a full `file://` URL. Run `browser-cli --help` for the rest, and `close` when finished.
+
+Only open local pages I'm working on: HTML files on disk, or a dev server running in the container (`localhost`). Never open anything on the web, including well-known sites, unless I explicitly approve it first. The browser's sandbox is off, so a malicious page could do real damage.
+
+If the commands are missing or not working, read the install script to see how they were set up, then tell me what you found. Don't install a browser yourself.
 
 ## Writing Style
 
