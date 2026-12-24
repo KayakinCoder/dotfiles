@@ -11,4 +11,9 @@
   "buildkite@buildkite-skills": true,
   "pulumi@pulumi-agent-skills": true
 },
+
+// read both AGENTS.md and CLAUDE.md, if either or both exist
+"cc-plugin-agents-md@builtin": {
+  "options": { "instructionFiles": "claude-md-and-agents-md" }
+}
 ```
