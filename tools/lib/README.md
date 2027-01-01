@@ -1,6 +1,9 @@
 ## settings.json Reference
 
 ```
+// turns off automatic compaction, both near the context limit and when a large conversation sits idle. /compact still works
+"autoCompactEnabled": false
+
 // stops settings from my claude.ai account being synced into claude code
 "syncClaudeAiSkills": false
 

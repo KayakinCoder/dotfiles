@@ -60,6 +60,7 @@
     "CLAUDE_CODE_NEW_INIT": "1",
     "AZURE_MCP_COLLECT_TELEMETRY": "false"
   },
+  "autoCompactEnabled": false,
   "syncClaudeAiSkills": false,
   "syncClaudeAiPlugins": false,
   "pluginConfigs": {
