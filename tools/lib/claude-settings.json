@@ -57,9 +57,11 @@
     ]
   },
   "env": {
-    "CLAUDE_CODE_NEW_INIT": "1"
+    "CLAUDE_CODE_NEW_INIT": "1",
+    "AZURE_MCP_COLLECT_TELEMETRY": "false"
   },
   "syncClaudeAiSkills": false,
+  "syncClaudeAiPlugins": false,
   "pluginConfigs": {
     "cc-plugin-agents-md@builtin": {
       "options": { "instructionFiles": "claude-md-and-agents-md" }
