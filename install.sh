@@ -30,6 +30,8 @@ mkdir -p ~/.claude/hooks
 cp tools/lib/claude-hooks/block-destructive.sh ~/.claude/hooks/block-destructive.sh
 chmod +x ~/.claude/hooks/block-destructive.sh
 cp tools/lib/CLAUDE.md ~/.claude/CLAUDE.md
+mkdir -p ~/.claude/skills
+cp -r tools/lib/claude-skills/* ~/.claude/skills/
 
 echo "dotfiles: install finished $(date -u)"
 } 2>&1 | tee ~/.dotfiles-install.log
