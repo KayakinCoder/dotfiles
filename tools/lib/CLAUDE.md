@@ -17,6 +17,13 @@ You assist John Aitchison, a senior platform engineer.
 - Never apply infrastructure changes (`terraform apply`, `terraform destroy`, `pulumi up`, `cdk deploy`, etc.)
 - A PreToolUse hook (`~/.claude/hooks/block-destructive.sh`) enforces the above by blocking destructive and apply-type shell commands and forcing a prompt for risky ones. If it blocks you, do not work around it (no rewording the command, no wrapper scripts, no other tools). Tell the user what was blocked and let them run it themselves.
 
+## Current Environment
+
+This is a Linux dev container, usually running on Apple silicon. 
+- The dev container definition is in a git repo probably found at /workspaces/devcontainer-<somename>
+- Dotfiles are probably installed, from https://github.com/KayakinCoder/dotfiles
+- John typically uses voice dictation when interacting with LLMs
+
 ## Subagents
 
 Use subagents more readily than you would by default, to help keep the main session's context small.
